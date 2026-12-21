@@ -8,4 +8,21 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  <ItemGroup>
+    <None Remove="Images\fitup_hero.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="APIFitUp">
+      <HintPath>..\..\..\..\source\repos\FitUp\ApiInterface\bin\Debug\net8.0\APIFitUp.dll</HintPath>
+    </Reference>
+    <Reference Include="Model">
+      <HintPath>..\..\..\..\source\repos\FitUp\ApiInterface\bin\Debug\net8.0\Model.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Images\fitup_hero.jpg" />
+  </ItemGroup>
+
 </Project>

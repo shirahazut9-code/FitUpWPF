@@ -1,0 +1,357 @@
+﻿<Page x:Class="FitUpWPF.Pages.RegisterPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="RegisterPage">
+
+    <Grid>
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#FFF5F8" Offset="0"/>
+                <GradientStop Color="#FFEDF3" Offset="0.5"/>
+                <GradientStop Color="#FFFFFF" Offset="1"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="72"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="44,0,44,0">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center">
+                <Border Width="34"
+                        Height="34"
+                        CornerRadius="10"
+                        Margin="0,0,10,0">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#F26A9E" Offset="0"/>
+                            <GradientStop Color="#E04682" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <TextBlock Text="✿"
+                               Foreground="White"
+                               FontSize="18"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+                </Border>
+                <TextBlock Text="FitUp "
+                           FontSize="20"
+                           FontWeight="Bold"
+                           FontFamily="Georgia"
+                           Foreground="#4A1525"
+                           VerticalAlignment="Center"/>
+                <TextBlock Text="Studio"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           FontStyle="Italic"
+                           FontFamily="Georgia"
+                           Foreground="#DF4F87"
+                           VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        FlowDirection="RightToLeft">
+                <Button Cursor="Hand"
+                        Click="GoToLogin_Click"
+                        Height="38"
+                        Padding="20,0"
+                        Margin="0,0,14,0">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="navBd"
+                                    Background="#FFFFFF"
+                                    BorderBrush="#F0D0DC"
+                                    BorderThickness="1"
+                                    CornerRadius="19"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="navBd" Property="Background" Value="#FDF1F6"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                    <TextBlock Text="התחברות"
+                               Foreground="#4A1525"
+                               FontSize="13"
+                               FontWeight="SemiBold"/>
+                </Button>
+
+                <TextBlock Text="יצירת חשבון"
+                           Foreground="#DF4F87"
+                           FontSize="13.5"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center"/>
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="1" Margin="44,4,44,32">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="48*"/>
+                <ColumnDefinition Width="52*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Center"
+                        Width="440"
+                        FlowDirection="RightToLeft">
+
+                <Border Background="#FCE6EE"
+                        BorderBrush="#F7D2E0"
+                        BorderThickness="1"
+                        CornerRadius="14"
+                        Padding="12,5"
+                        HorizontalAlignment="Left"
+                        Margin="0,0,0,12">
+                    <TextBlock Text="הרשמה חדשה לסטודיו"
+                               Foreground="#8E2D52"
+                               FontSize="11.5"
+                               FontWeight="SemiBold"/>
+                </Border>
+
+                <TextBlock Text="הצטרפי למשפחת"
+                           FontSize="32"
+                           FontWeight="Bold"
+                           FontFamily="Georgia"
+                           Foreground="#4A1525"/>
+                <TextBlock Text="FitUp Studio"
+                           FontSize="32"
+                           FontWeight="Bold"
+                           FontStyle="Italic"
+                           FontFamily="Georgia"
+                           Foreground="#DF4F87"
+                           Margin="0,0,0,16"/>
+
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="שם פרטי" Foreground="#5C2036" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                        <Border Background="#FFFFFF" BorderBrush="#F2D2DE" BorderThickness="1" CornerRadius="12" Height="40" Padding="12,0">
+                            <TextBox x:Name="txtFirstName"
+                                     Background="Transparent"
+                                     BorderThickness="0"
+                                     Foreground="#4A1525"
+                                     CaretBrush="#DF4F87"
+                                     FontSize="13.5"
+                                     VerticalContentAlignment="Center"/>
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="שם משפחה" Foreground="#5C2036" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                        <Border Background="#FFFFFF" BorderBrush="#F2D2DE" BorderThickness="1" CornerRadius="12" Height="40" Padding="12,0">
+                            <TextBox x:Name="txtLastName"
+                                     Background="Transparent"
+                                     BorderThickness="0"
+                                     Foreground="#4A1525"
+                                     CaretBrush="#DF4F87"
+                                     FontSize="13.5"
+                                     VerticalContentAlignment="Center"/>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="מספר טלפון" Foreground="#5C2036" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                        <Border Background="#FFFFFF" BorderBrush="#F2D2DE" BorderThickness="1" CornerRadius="12" Height="40" Padding="12,0">
+                            <TextBox x:Name="txtPhone"
+                                     Background="Transparent"
+                                     BorderThickness="0"
+                                     Foreground="#4A1525"
+                                     CaretBrush="#DF4F87"
+                                     FontSize="13.5"
+                                     VerticalContentAlignment="Center"
+                                     FlowDirection="LeftToRight"/>
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="תאריך לידה" Foreground="#5C2036" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                        <Border Background="#FFFFFF" BorderBrush="#F2D2DE" BorderThickness="1" CornerRadius="12" Height="40" Padding="8,0">
+                            <DatePicker x:Name="dpBirthDate"
+                                        Background="Transparent"
+                                        BorderThickness="0"
+                                        Foreground="#4A1525"
+                                        FontSize="13"
+                                        VerticalContentAlignment="Center"/>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock Text="אימייל" Foreground="#5C2036" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                <Border Background="#FFFFFF" BorderBrush="#F2D2DE" BorderThickness="1" CornerRadius="12" Height="40" Padding="12,0" Margin="0,0,0,10">
+                    <TextBox x:Name="txtEmail"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             Foreground="#4A1525"
+                             CaretBrush="#DF4F87"
+                             FontSize="13.5"
+                             VerticalContentAlignment="Center"
+                             FlowDirection="LeftToRight"/>
+                </Border>
+
+                <Grid Margin="0,0,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="סיסמה" Foreground="#5C2036" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                        <Border Background="#FFFFFF" BorderBrush="#F2D2DE" BorderThickness="1" CornerRadius="12" Height="40" Padding="12,0">
+                            <PasswordBox x:Name="txtPassword"
+                                         Background="Transparent"
+                                         BorderThickness="0"
+                                         Foreground="#4A1525"
+                                         CaretBrush="#DF4F87"
+                                         FontSize="13.5"
+                                         VerticalContentAlignment="Center"
+                                         FlowDirection="LeftToRight"/>
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="סוג מנוי" Foreground="#5C2036" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                        <Border Background="#FFFFFF" BorderBrush="#F2D2DE" BorderThickness="1" CornerRadius="12" Height="40" Padding="8,0">
+                            <ComboBox x:Name="cmbMembershipType"
+                                      Background="Transparent"
+                                      BorderThickness="0"
+                                      Foreground="#4A1525"
+                                      FontSize="13"
+                                      VerticalContentAlignment="Center"
+                                      SelectedIndex="0">
+                                <ComboBoxItem Content="מנוי בסיסי"/>
+                                <ComboBoxItem Content="מנוי פרימיום"/>
+                                <ComboBoxItem Content="מנוי חופשי-חודשי"/>
+                            </ComboBox>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button x:Name="btnRegister"
+                            Grid.Column="0"
+                            Height="46"
+                            Cursor="Hand"
+                            Click="BtnRegister_Click">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="btnBd" CornerRadius="23">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                            <GradientStop Color="#F36D9F" Offset="0"/>
+                                            <GradientStop Color="#EA4E89" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <Border.Effect>
+                                        <DropShadowEffect Color="#EA4E89"
+                                                          BlurRadius="14"
+                                                          ShadowDepth="3"
+                                                          Opacity="0.22"/>
+                                    </Border.Effect>
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="btnBd" Property="Opacity" Value="0.92"/>
+                                    </Trigger>
+                                    <Trigger Property="IsPressed" Value="True">
+                                        <Setter TargetName="btnBd" Property="Opacity" Value="0.82"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                        <TextBlock Text="סיום הרשמה"
+                                   Foreground="White"
+                                   FontSize="14.5"
+                                   FontWeight="Bold"/>
+                    </Button>
+
+                    <Button Grid.Column="2"
+                            Height="46"
+                            Cursor="Hand"
+                            Click="GoToLogin_Click">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="secBd"
+                                        Background="#FFFFFF"
+                                        BorderBrush="#F0D0DC"
+                                        BorderThickness="1"
+                                        CornerRadius="23">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="secBd" Property="Background" Value="#FDF1F6"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                        <TextBlock Text="כבר יש לי חשבון"
+                                   Foreground="#4A1525"
+                                   FontSize="13.5"
+                                   FontWeight="SemiBold"/>
+                    </Button>
+                </Grid>
+
+                <TextBlock x:Name="txtStatus"
+                           FontSize="12.5"
+                           FontWeight="SemiBold"
+                           TextAlignment="Center"
+                           TextWrapping="Wrap"
+                           Margin="0,12,0,0"/>
+            </StackPanel>
+
+            <Grid Grid.Column="1" Margin="20,8,0,8">
+                <Border HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        MaxWidth="680"
+                        MaxHeight="880"
+                        MinWidth="380"
+                        MinHeight="480"
+                        CornerRadius="320,320,28,28"
+                        BorderBrush="#FFFFFF"
+                        BorderThickness="5"
+                        ClipToBounds="True">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#C95985"
+                                          BlurRadius="30"
+                                          ShadowDepth="8"
+                                          Opacity="0.16"/>
+                    </Border.Effect>
+                    <Border.Background>
+                        <ImageBrush ImageSource="pack://application:,,,/Images/fitup_hero.jpg"
+                                    Stretch="UniformToFill"/>
+                    </Border.Background>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</Page>

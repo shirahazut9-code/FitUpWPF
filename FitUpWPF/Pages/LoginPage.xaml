@@ -1,185 +1,350 @@
 ﻿<Page x:Class="FitUpWPF.Pages.LoginPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-      xmlns:local="clr-namespace:FitUpWPF.Pages"
-      mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
       Title="LoginPage">
 
     <Grid>
-        <!-- תמונת רקע מלאה -->
-        <Image Source="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&amp;w=1600"
-               Stretch="UniformToFill"
-               HorizontalAlignment="Center"
-               VerticalAlignment="Center"/>
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#FFF5F8" Offset="0"/>
+                <GradientStop Color="#FFEDF3" Offset="0.5"/>
+                <GradientStop Color="#FFFFFF" Offset="1"/>
+            </LinearGradientBrush>
+        </Grid.Background>
 
-        <!-- שכבת הצללה כהה -->
-        <Grid Background="#991A1614"/>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="72"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
-        <!-- תוכן ממורכז -->
-        <StackPanel Width="440"
-                    VerticalAlignment="Center"
-                    HorizontalAlignment="Center"
-                    Margin="24">
+        <Grid Grid.Row="0" Margin="44,0,44,0">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center">
+                <Border Width="34"
+                        Height="34"
+                        CornerRadius="10"
+                        Margin="0,0,10,0">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#F26A9E" Offset="0"/>
+                            <GradientStop Color="#E04682" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <TextBlock Text="✿"
+                               Foreground="White"
+                               FontSize="18"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+                </Border>
+                <TextBlock Text="FitUp "
+                           FontSize="20"
+                           FontWeight="Bold"
+                           FontFamily="Georgia"
+                           Foreground="#4A1525"
+                           VerticalAlignment="Center"/>
+                <TextBlock Text="Studio"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           FontStyle="Italic"
+                           FontFamily="Georgia"
+                           Foreground="#DF4F87"
+                           VerticalAlignment="Center"/>
+            </StackPanel>
 
-            <!-- לוגו ומיתוג -->
-            <TextBlock Text="FITUP"
-                       FontSize="54"
-                       FontWeight="Light"
-                       Foreground="White"
-                       HorizontalAlignment="Center"
-                       Margin="0,0,0,2">
-                <TextBlock.Effect>
-                    <DropShadowEffect Color="Black" BlurRadius="16" ShadowDepth="0" Opacity="0.45"/>
-                </TextBlock.Effect>
-            </TextBlock>
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        FlowDirection="RightToLeft">
+                <Button Cursor="Hand"
+                        Click="GoToRegister_Click"
+                        Height="38"
+                        Padding="20,0"
+                        Margin="0,0,14,0">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="navBd" CornerRadius="19" Padding="{TemplateBinding Padding}">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                        <GradientStop Color="#F36D9F" Offset="0"/>
+                                        <GradientStop Color="#EA4E89" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="navBd" Property="Opacity" Value="0.9"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                    <TextBlock Text="הצטרפי עכשיו"
+                               Foreground="White"
+                               FontSize="13"
+                               FontWeight="SemiBold"/>
+                </Button>
 
-            <TextBlock Text="women's fitness · studio"
-                       FontSize="13"
-                       Foreground="#E8E1DC"
-                       HorizontalAlignment="Center"
-                       Margin="0,0,0,18"/>
+                <TextBlock Text="התחברות"
+                           Foreground="#4A1525"
+                           FontSize="13.5"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center"/>
+            </StackPanel>
+        </Grid>
 
-            <TextBlock Text="!ברוכה הבאה"
-                       FontSize="18"
-                       FontWeight="SemiBold"
-                       Foreground="White"
-                       HorizontalAlignment="Center"
-                       Margin="0,0,0,26"/>
+        <Grid Grid.Row="1" Margin="44,4,44,32">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="48*"/>
+                <ColumnDefinition Width="52*"/>
+            </Grid.ColumnDefinitions>
 
-            <!-- שדה שם משתמש -->
-            <Border Background="#F7F5F3"
-                    BorderBrush="#D8D1CC"
-                    BorderThickness="1"
-                    CornerRadius="3"
-                    Height="42"
-                    Padding="12,0"
-                    Margin="0,0,0,10">
-                <Grid FlowDirection="LeftToRight">
-                    <TextBlock Text="שם משתמש"
-                               Foreground="#8B837E"
-                               FontSize="13.5"
-                               FlowDirection="RightToLeft"
-                               TextAlignment="Right"
-                               HorizontalAlignment="Right"
-                               VerticalAlignment="Center"
-                               IsHitTestVisible="False">
-                        <TextBlock.Style>
-                            <Style TargetType="TextBlock">
-                                <Setter Property="Visibility" Value="Collapsed"/>
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding Text, ElementName=txtUsername}" Value="">
-                                        <Setter Property="Visibility" Value="Visible"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TextBlock.Style>
-                    </TextBlock>
+            <StackPanel Grid.Column="0"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Center"
+                        Width="430"
+                        FlowDirection="RightToLeft">
 
-                    <TextBox x:Name="txtUsername"
+                <Border Background="#FCE6EE"
+                        BorderBrush="#F7D2E0"
+                        BorderThickness="1"
+                        CornerRadius="14"
+                        Padding="12,5"
+                        HorizontalAlignment="Left"
+                        Margin="0,0,0,18">
+                    <TextBlock Text="חדר כושר לנשים בלבד"
+                               Foreground="#8E2D52"
+                               FontSize="11.5"
+                               FontWeight="SemiBold"/>
+                </Border>
+
+                <TextBlock Text="להתאמן בסטייל."
+                           FontSize="38"
+                           FontWeight="Bold"
+                           FontFamily="Georgia"
+                           Foreground="#4A1525"/>
+                <TextBlock Text="להרגיש עוצמה."
+                           FontSize="38"
+                           FontWeight="Bold"
+                           FontStyle="Italic"
+                           FontFamily="Georgia"
+                           Foreground="#DF4F87"
+                           Margin="0,0,0,10"/>
+
+                <TextBlock Text="FitUp הוא מרחב נשי, נעים ומעצים שבו כל אימון הופך לזמן איכות בשבילך."
+                           FontSize="13.5"
+                           Foreground="#7A5260"
+                           TextWrapping="Wrap"
+                           Margin="0,0,0,22"/>
+
+                <TextBlock Text="אימייל"
+                           Foreground="#5C2036"
+                           FontSize="12.5"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,6"/>
+                <Border Background="#FFFFFF"
+                        BorderBrush="#F2D2DE"
+                        BorderThickness="1"
+                        CornerRadius="14"
+                        Height="44"
+                        Padding="14,0"
+                        Margin="0,0,0,14">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#D96B96"
+                                          BlurRadius="10"
+                                          ShadowDepth="2"
+                                          Opacity="0.06"/>
+                    </Border.Effect>
+                    <TextBox x:Name="txtEmail"
                              Background="Transparent"
                              BorderThickness="0"
-                             Foreground="#231F1D"
-                             FontSize="13.5"
-                             FlowDirection="RightToLeft"
-                             TextAlignment="Right"
-                             VerticalContentAlignment="Center"/>
-                </Grid>
-            </Border>
+                             Foreground="#4A1525"
+                             CaretBrush="#DF4F87"
+                             FontSize="14"
+                             VerticalContentAlignment="Center"
+                             FlowDirection="LeftToRight"/>
+                </Border>
 
-            <!-- שדה סיסמה -->
-            <Border Background="#F7F5F3"
-                    BorderBrush="#D8D1CC"
-                    BorderThickness="1"
-                    CornerRadius="3"
-                    Height="42"
-                    Padding="12,0"
-                    Margin="0,0,0,10">
-                <Grid FlowDirection="LeftToRight">
-                    <TextBlock x:Name="tbPasswordPlaceholder"
-                               Text="סיסמה"
-                               Foreground="#8B837E"
-                               FontSize="13.5"
-                               FlowDirection="RightToLeft"
-                               TextAlignment="Right"
-                               HorizontalAlignment="Right"
-                               VerticalAlignment="Center"
-                               IsHitTestVisible="False"/>
-
+                <TextBlock Text="סיסמה"
+                           Foreground="#5C2036"
+                           FontSize="12.5"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,6"/>
+                <Border Background="#FFFFFF"
+                        BorderBrush="#F2D2DE"
+                        BorderThickness="1"
+                        CornerRadius="14"
+                        Height="44"
+                        Padding="14,0"
+                        Margin="0,0,0,22">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#D96B96"
+                                          BlurRadius="10"
+                                          ShadowDepth="2"
+                                          Opacity="0.06"/>
+                    </Border.Effect>
                     <PasswordBox x:Name="txtPassword"
                                  Background="Transparent"
                                  BorderThickness="0"
-                                 Foreground="#231F1D"
-                                 FontSize="13.5"
-                                 FlowDirection="RightToLeft"
+                                 Foreground="#4A1525"
+                                 CaretBrush="#DF4F87"
+                                 FontSize="14"
                                  VerticalContentAlignment="Center"
-                                 PasswordChanged="TxtPassword_PasswordChanged"/>
+                                 FlowDirection="LeftToRight"/>
+                </Border>
+
+                <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button x:Name="btnLogin"
+                            Grid.Column="0"
+                            Height="46"
+                            Cursor="Hand"
+                            Click="BtnLogin_Click">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="btnBd" CornerRadius="23">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                            <GradientStop Color="#F36D9F" Offset="0"/>
+                                            <GradientStop Color="#EA4E89" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <Border.Effect>
+                                        <DropShadowEffect Color="#EA4E89"
+                                                          BlurRadius="14"
+                                                          ShadowDepth="3"
+                                                          Opacity="0.22"/>
+                                    </Border.Effect>
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="btnBd" Property="Opacity" Value="0.92"/>
+                                    </Trigger>
+                                    <Trigger Property="IsPressed" Value="True">
+                                        <Setter TargetName="btnBd" Property="Opacity" Value="0.82"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                        <TextBlock Text="התחברות"
+                                   Foreground="White"
+                                   FontSize="14.5"
+                                   FontWeight="Bold"/>
+                    </Button>
+
+                    <Button Grid.Column="2"
+                            Height="46"
+                            Cursor="Hand"
+                            Click="GoToRegister_Click">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="secBd"
+                                        Background="#FFFFFF"
+                                        BorderBrush="#F0D0DC"
+                                        BorderThickness="1"
+                                        CornerRadius="23">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="secBd" Property="Background" Value="#FDF1F6"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                        <TextBlock Text="יצירת חשבון"
+                                   Foreground="#4A1525"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"/>
+                    </Button>
                 </Grid>
-            </Border>
 
-            <!-- הודעת שגיאה -->
-            <TextBlock x:Name="tbError"
-                       Text=""
-                       Foreground="#FFD2D2"
-                       Background="#805B2323"
-                       FontSize="12.5"
-                       FontWeight="SemiBold"
-                       TextAlignment="Center"
-                       Padding="8,5"
-                       Visibility="Collapsed"
-                       Margin="0,0,0,10"/>
-
-            <!-- כפתור התחברות ראשי -->
-            <Button x:Name="btnLogin"
-                    Height="44"
-                    Cursor="Hand"
-                    Click="BtnLogin_Click"
-                    Margin="0,2,0,10">
-                <Button.Template>
-                    <ControlTemplate TargetType="Button">
-                        <Border Background="#7A685E"
-                                BorderBrush="#9C897E"
-                                BorderThickness="1"
-                                CornerRadius="3">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                    </ControlTemplate>
-                </Button.Template>
-                <TextBlock Text="התחברות" Foreground="White" FontSize="15" FontWeight="SemiBold"/>
-            </Button>
-
-            <!-- כפתור מילוי אוטומטי -->
-            <Button x:Name="btnAutoFill"
-                    Height="36"
-                    Cursor="Hand"
-                    Click="BtnAutoFill_Click"
-                    Margin="0,0,0,18">
-                <Button.Template>
-                    <ControlTemplate TargetType="Button">
-                        <Border Background="#662B2623"
-                                BorderBrush="#B8ABA3"
-                                BorderThickness="1"
-                                CornerRadius="3">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                    </ControlTemplate>
-                </Button.Template>
-                <TextBlock Text="מילוי אוטומטי של הפרטים" Foreground="#F3ECE7" FontSize="12.5"/>
-            </Button>
-
-            <!-- קישור להרשמה -->
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                <TextBlock Text="עדיין לא רשומה? " Foreground="#E8E1DC" FontSize="13"/>
-                <TextBlock Text="להרשמה"
-                           Foreground="White"
+                <TextBlock x:Name="txtStatus"
+                           FontSize="12.5"
                            FontWeight="SemiBold"
-                           FontSize="13"
-                           Cursor="Hand"
-                           TextDecorations="Underline"
-                           MouseLeftButtonDown="Register_Click"/>
+                           TextAlignment="Center"
+                           TextWrapping="Wrap"
+                           Margin="0,0,0,16"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0"
+                            Background="#FFFFFF"
+                            BorderBrush="#F4DCE5"
+                            BorderThickness="1"
+                            CornerRadius="14"
+                            Padding="12,10">
+                        <StackPanel>
+                            <TextBlock Text="✿" Foreground="#DF4F87" FontSize="15" Margin="0,0,0,4"/>
+                            <TextBlock Text="פילאטיס" Foreground="#4A1525" FontSize="12.5" FontWeight="Bold"/>
+                            <TextBlock Text="שיעורים מעצבים לכל רמה" Foreground="#8C6371" FontSize="10.5" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="2"
+                            Background="#FFFFFF"
+                            BorderBrush="#F4DCE5"
+                            BorderThickness="1"
+                            CornerRadius="14"
+                            Padding="12,10">
+                        <StackPanel>
+                            <TextBlock Text="✦" Foreground="#DF4F87" FontSize="15" Margin="0,0,0,4"/>
+                            <TextBlock Text="כוח" Foreground="#4A1525" FontSize="12.5" FontWeight="Bold"/>
+                            <TextBlock Text="אימון אישי עם מאמנות" Foreground="#8C6371" FontSize="10.5" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="4"
+                            Background="#FFFFFF"
+                            BorderBrush="#F4DCE5"
+                            BorderThickness="1"
+                            CornerRadius="14"
+                            Padding="12,10">
+                        <StackPanel>
+                            <TextBlock Text="♡" Foreground="#DF4F87" FontSize="15" Margin="0,0,0,4"/>
+                            <TextBlock Text="קהילה" Foreground="#4A1525" FontSize="12.5" FontWeight="Bold"/>
+                            <TextBlock Text="מרחב נשי שמרגיש בית" Foreground="#8C6371" FontSize="10.5" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
             </StackPanel>
-        </StackPanel>
+
+            <Grid Grid.Column="1" Margin="20,8,0,8">
+                <Border HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        MaxWidth="680"
+                        MaxHeight="880"
+                        MinWidth="380"
+                        MinHeight="480"
+                        CornerRadius="320,320,28,28"
+                        BorderBrush="#FFFFFF"
+                        BorderThickness="5"
+                        ClipToBounds="True">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#C95985"
+                                          BlurRadius="30"
+                                          ShadowDepth="8"
+                                          Opacity="0.16"/>
+                    </Border.Effect>
+                    <Border.Background>
+                        <ImageBrush ImageSource="pack://application:,,,/Images/fitup_hero.jpg"
+                                    Stretch="UniformToFill"/>
+                    </Border.Background>
+                </Border>
+            </Grid>
+        </Grid>
     </Grid>
 </Page>
