@@ -1,128 +1,153 @@
-﻿//using System;
-//using System.Text.RegularExpressions;
-//using System.Windows;
-//using System.Windows.Controls;
-//using System.Windows.Input;
-//using System.Windows.Media;
-//using APIFitUp;
-//using Model;
+﻿using ApiInterface;
+using Model;
+using System;
+using System.Text.RegularExpressions;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
 
-//namespace FitUpWPF.Pages
-//{
-//    public partial class LoginPage : Page
-//    {
+namespace FitUpWPF.Pages
+{
+    public partial class LoginPage : Page
+    {
+        private readonly ApiService service = new ApiService();
 
-        //ApiService service = new ApiService();
+        private static readonly Regex EmailRegex =
+            new Regex(@"^[\w.-]+@[\w.-]+\.[a-zA-Z]{2,}$", RegexOptions.Compiled);
 
-        //private static readonly Regex EmailRegex =
-        //    new Regex(@"^[\w.-]+@[\w.-]+\.[a-zA-Z]{2,}$", RegexOptions.Compiled);
+        private static readonly Regex PasswordRegex =
+            new Regex(@"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$", RegexOptions.Compiled);
 
-        //private static readonly Regex PasswordRegex =
-        //    new Regex(@"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$", RegexOptions.Compiled);
+        public LoginPage()
+        {
+            InitializeComponent();
+        }
 
-        //public LoginPage()
-        //{
-        //    InitializeComponent();
-        //}
+        private async void BtnLogin_Click(object sender, RoutedEventArgs e)
+        {
+            HideStatus();
 
-        //        private async void BtnLogin_Click(object sender, RoutedEventArgs e)
-        //        {
-        //            HideStatus();
+            string email = txtEmail.Text.Trim();
+            string password = txtPassword.Password.Trim();
 
-        //            string email = txtEmail.Text.Trim();
-        //            string password = txtPassword.Password;
+            if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
+            {
+                ShowError("יש להזין אימייל וסיסמה");
+                return;
+            }
 
-        //            if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
-        //            {
-        //                ShowError("יש להזין אימייל וסיסמה");
-        //                return;
-        //            }
+            if (!EmailRegex.IsMatch(email))
+            {
+                ShowError("כתובת האימייל אינה תקינה");
+                return;
+            }
 
-        //            if (!EmailRegex.IsMatch(email))
-        //            {
-        //                ShowError("כתובת האימייל אינה תקינה");
-        //                return;
-        //            }
+            if (!PasswordRegex.IsMatch(password))
+            {
+                ShowError("הסיסמה חייבת להכיל לפחות 6 תווים: אות גדולה, אות קטנה וספרה");
+                return;
+            }
 
-        //            if (!PasswordRegex.IsMatch(password))
-        //            {
-        //                ShowError("הסיסמה חייבת להכיל לפחות 6 תווים: אות גדולה, אות קטנה וספרה");
-        //                return;
-        //            }
+            btnLogin.IsEnabled = false;
 
-        //            btnLogin.IsEnabled = false;
+            try
+            {
+                PersonList people = await service.GetPerson();
+                Person foundPerson = FindPerson(people, email, password);
 
-        //            try
-        //            {
-        //                PersonList people = await service.GetAllPerson();
-        //                Person foundPerson = FindPerson(people, email, password);
+                if (foundPerson == null)
+                {
+                    ShowError("האימייל או הסיסמה שגויים");
+                    return;
+                }
 
-        //                if (foundPerson == null)
-        //                {
-        //                    ShowError("האימייל או הסיסמה שגויים");
-        //                    return;
-        //                }
+                await NavigateByRole(foundPerson);//לבדוק מה קרה כאן 
+            }
+            catch (Exception ex)
+            {
+                ShowError("שגיאה בחיבור לשרת: " + ex.Message);
+            }
+            finally
+            {
+                btnLogin.IsEnabled = true;
+            }
+        }
 
-        //                ShowSuccess($"שלום {foundPerson.FirstName} {foundPerson.LastName}, התחברת בהצלחה!");
-        //            }
-        //            catch (Exception ex)
-        //            {
-        //                ShowError("שגיאה בחיבור לשרת: " + ex.Message);
-        //            }
-        //            finally
-        //            {
-        //                btnLogin.IsEnabled = true;
-        //            }
-        //        }
+        private async System.Threading.Tasks.Task NavigateByRole(Person person)
+        {
+            if (NavigationService == null || person == null)
+            {
+                return;
+            }
 
-        //        private Person FindPerson(PersonList people, string email, string password)
-        //        {
-        //            if (people == null)
-        //            {
-        //                return null;
-        //            }
+            // בדיקה אם הוא מנהל
+            ManagerList managers = await service.GetManager();
+            if (managers != null)
+            {
+                foreach (Manager m in managers)
+                {
+                    if (m.Id == person.Id)
+                    {
+                        NavigationService.Navigate(new ManagerPage());
+                        return;
+                    }
+                }
+            }
 
-        //            foreach (Person person in people)
-        //            {
-        //                if (person?.Email != null &&
-        //                    person.Email.Trim().Equals(email, StringComparison.OrdinalIgnoreCase) &&
-        //                    person.Pass == password)
-        //                {
-        //                    return person;
-        //                }
-        //            }
+            // בדיקה אם הוא מאמן
+            TrainersList trainers = await service.GetTrainers();
+            if (trainers != null)
+            {
+                foreach (Trainers t in trainers)
+                {
+                    if (t.Id == person.Id)
+                    {
+                        NavigationService.Navigate(new TrainerPage());
+                        return;
+                    }
+                }
+            }
 
-        //            return null;
-        //        }
+            // אחרת - מתאמן / משתמש רגיל
+            NavigationService.Navigate(new MamberPage());
+        }
 
-        //        private void GoToRegister_Click(object sender, RoutedEventArgs e)
-        //        {
-        //            NavigationService?.Navigate(new RegisterPage());
-        //        }
+        private static Person? FindPerson(PersonList people, string email, string password)
+        {
+            if (people == null)
+            {
+                return null;
+            }
 
-        //        private void GoToRegister_TextClick(object sender, MouseButtonEventArgs e)
-        //        {
-        //            NavigationService?.Navigate(new RegisterPage());
-        //        }
+            foreach (Person person in people)
+            {
+                if (person?.Email != null &&
+                    person.Email.Trim().Equals(email, StringComparison.OrdinalIgnoreCase) &&
+                    person.Pass == password)
+                {
+                    return person;
+                }
+            }
 
-        //        private void ShowError(string message)
-        //        {
-        //            txtStatus.Text = message;
-        //            txtStatus.Foreground = new SolidColorBrush(Color.FromRgb(190, 24, 93));
-        //            txtStatus.Visibility = Visibility.Visible;
-        //        }
+            return null;
+        }
 
-        //        private void ShowSuccess(string message)
-        //        {
-        //            txtStatus.Text = message;
-        //            txtStatus.Foreground = new SolidColorBrush(Color.FromRgb(22, 101, 52));
-        //            txtStatus.Visibility = Visibility.Visible;
-        //        }
+        private void GoToRegister_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService?.Navigate(new RegisterPage());
+        }
 
-        //        private void HideStatus()
-        //        {
-        //            txtStatus.Text = string.Empty;
-        //            txtStatus.Visibility = Visibility.Collapsed;
-        //        }
-        //    }
-        //}
+        private void ShowError(string message)
+        {
+            txtStatus.Text = message;
+            txtStatus.Foreground = new SolidColorBrush(Color.FromRgb(190, 24, 93));
+            txtStatus.Visibility = Visibility.Visible;
+        }
+
+        private void HideStatus()
+        {
+            txtStatus.Text = string.Empty;
+            txtStatus.Visibility = Visibility.Collapsed;
+        }
+    }
+}

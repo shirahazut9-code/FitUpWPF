@@ -1,20 +1,25 @@
-﻿using System;
-using System.Net;
-using System.Net.Http;
-using System.Net.Http.Json;
+﻿using ApiInterface;
+using Model;
+using System;
+using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Input;
 using System.Windows.Media;
 
 namespace FitUpWPF.Pages
 {
     public partial class RegisterPage : Page
     {
-        private static readonly HttpClient _http = new()
-        {
-            BaseAddress = new Uri("https://localhost:5011")
-        };
+        private readonly ApiService service = new ApiService();
+
+        private static readonly Regex PhoneRegex =
+            new Regex(@"^05\d{8}$", RegexOptions.Compiled);
+
+        private static readonly Regex EmailRegex =
+            new Regex(@"^[\w.-]+@[\w.-]+\.[a-zA-Z]{2,}$", RegexOptions.Compiled);
+
+        private static readonly Regex PasswordRegex =
+            new Regex(@"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$", RegexOptions.Compiled);
 
         public RegisterPage()
         {
@@ -23,11 +28,13 @@ namespace FitUpWPF.Pages
 
         private async void BtnRegister_Click(object sender, RoutedEventArgs e)
         {
+            HideError();
+
             string firstName = txtFirstName.Text.Trim();
             string lastName = txtLastName.Text.Trim();
             string phoneText = txtPhone.Text.Trim();
             string email = txtEmail.Text.Trim();
-            string pass = txtPassword.Password;
+            string password = txtPassword.Password.Trim();
             DateTime? birthDate = dpBirthDate.SelectedDate;
             int membershipTypeId = cmbMembershipType.SelectedIndex + 1;
 
@@ -35,59 +42,90 @@ namespace FitUpWPF.Pages
                 string.IsNullOrWhiteSpace(lastName) ||
                 string.IsNullOrWhiteSpace(phoneText) ||
                 string.IsNullOrWhiteSpace(email) ||
-                string.IsNullOrWhiteSpace(pass) ||
+                string.IsNullOrWhiteSpace(password) ||
                 birthDate == null)
             {
-                ShowStatus("יש למלא את כל שדות החובה.", isError: true);
+                ShowError("יש למלא את כל השדות");
                 return;
             }
 
-            if (!long.TryParse(phoneText, out long phoneNumber))
+            if (firstName.Length < 2 || lastName.Length < 2)
             {
-                ShowStatus("מספר טלפון חייב להכיל ספרות בלבד.", isError: true);
+                ShowError("שם פרטי ושם משפחה חייבים להכיל לפחות 2 תווים");
+                return;
+            }
+
+            if (!PhoneRegex.IsMatch(phoneText))
+            {
+                ShowError("מספר הטלפון חייב להתחיל ב-05 ולהכיל 10 ספרות");
+                return;
+            }
+
+            if (!EmailRegex.IsMatch(email))
+            {
+                ShowError("כתובת האימייל אינה תקינה");
+                return;
+            }
+
+            if (!PasswordRegex.IsMatch(password))
+            {
+                ShowError("הסיסמה חייבת להכיל לפחות 6 תווים, אות גדולה, אות קטנה וספרה");
                 return;
             }
 
             btnRegister.IsEnabled = false;
-            ShowStatus("בודק אם המשתמש קיים ושומר פרטים...", isError: false);
 
             try
             {
-                var newPerson = new RegisterRequest
+                PersonList people = await service.GetPerson();
+
+                if (IsEmailExists(people, email))
+                {
+                    ShowError("כתובת האימייל כבר קיימת במערכת");
+                    return;
+                }
+
+                Person newPerson = new Person
                 {
                     FirstName = firstName,
                     LastName = lastName,
-                    PhonNumber = phoneNumber,
+                    PhonNumber = int.Parse(phoneText),
                     Email = email,
-                    Pass = pass,
+                    Pass = password,
                     BirthDate = birthDate.Value,
-                    Active = true,
-                    MemberShipTypeID = membershipTypeId
+                    Active = true
                 };
 
-                HttpResponseMessage response = await _http.PostAsJsonAsync("api/auth/register", newPerson);
+                int insertedPerson = await service.InsertPerson(newPerson);
 
-                if (response.IsSuccessStatusCode)
+                if (insertedPerson <= 0)
                 {
-                    ShowStatus("נרשמת בהצלחה! הפרטים נשמרו במערכת. אפשר לעבור להתחברות.", isError: false);
+                    ShowError("שגיאה בשמירת המשתמש בשרת");
+                    return;
                 }
-                else if (response.StatusCode == HttpStatusCode.BadRequest ||
-                         response.StatusCode == HttpStatusCode.Conflict)
+
+                // שליפת ה-ID שנוצר ל-Person החדש כדי להוסיף אותו גם לטבלת Members
+                PersonList updatedPeople = await service.GetPerson();
+                Person savedPerson = FindByEmail(updatedPeople, email);
+
+                if (savedPerson != null)
                 {
-                    string serverMsg = await response.Content.ReadAsStringAsync();
-                    ShowStatus(string.IsNullOrWhiteSpace(serverMsg)
-                        ? "משתמש עם האימייל הזה כבר קיים במערכת."
-                        : serverMsg, isError: true);
+                    Members newMember = new Members
+                    {
+                        Id = savedPerson.Id,
+                        TypeName = new MemberShipTypes { Id = membershipTypeId },
+                        ExpirationDate = DateTime.Now.AddMonths(1)
+                    };
+
+                    await service.InsertMembers(newMember);
                 }
-                else
-                {
-                    string error = await response.Content.ReadAsStringAsync();
-                    ShowStatus(string.IsNullOrWhiteSpace(error) ? "לא ניתן להשלים את ההרשמה." : error, isError: true);
-                }
+
+                // מעבר לדף של המשתמש
+                NavigationService?.Navigate(new MamberPage());
             }
             catch (Exception ex)
             {
-                ShowStatus("שגיאת תקשורת מול השרת: " + ex.Message, isError: true);
+                ShowError("שגיאה בחיבור לשרת: " + ex.Message);
             }
             finally
             {
@@ -95,34 +133,53 @@ namespace FitUpWPF.Pages
             }
         }
 
+        private static bool IsEmailExists(PersonList people, string email)
+        {
+            return FindByEmail(people, email) != null;
+        }
+
+        private static Person FindByEmail(PersonList people, string email)
+        {
+            if (people == null)
+            {
+                return null;
+            }
+
+            foreach (Person person in people)
+            {
+                if (person?.Email != null &&
+                    person.Email.Trim().Equals(email, StringComparison.OrdinalIgnoreCase))
+                {
+                    return person;
+                }
+            }
+
+            return null;
+        }
+
         private void GoToLogin_Click(object sender, RoutedEventArgs e)
         {
-            NavigationService?.Navigate(new LoginPage());
+            if (NavigationService != null && NavigationService.CanGoBack)
+            {
+                NavigationService.GoBack();
+            }
+            else if (NavigationService != null)
+            {
+                NavigationService.Navigate(new LoginPage());
+            }
         }
 
-        private void GoToLogin_TextClick(object sender, MouseButtonEventArgs e)
-        {
-            NavigationService?.Navigate(new LoginPage());
-        }
-
-        private void ShowStatus(string message, bool isError)
+        private void ShowError(string message)
         {
             txtStatus.Text = message;
-            txtStatus.Foreground = isError
-                ? new SolidColorBrush(Color.FromRgb(190, 24, 93))
-                : new SolidColorBrush(Color.FromRgb(22, 101, 52));
+            txtStatus.Foreground = new SolidColorBrush(Color.FromRgb(190, 24, 93));
+            txtStatus.Visibility = Visibility.Visible;
         }
 
-        private class RegisterRequest
+        private void HideError()
         {
-            public string FirstName { get; set; } = string.Empty;
-            public string LastName { get; set; } = string.Empty;
-            public long PhonNumber { get; set; }
-            public string Email { get; set; } = string.Empty;
-            public string Pass { get; set; } = string.Empty;
-            public DateTime BirthDate { get; set; }
-            public bool Active { get; set; }
-            public int MemberShipTypeID { get; set; }
+            txtStatus.Text = string.Empty;
+            txtStatus.Visibility = Visibility.Collapsed;
         }
     }
 }

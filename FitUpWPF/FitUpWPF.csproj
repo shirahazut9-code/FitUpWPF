@@ -13,8 +13,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Reference Include="APIFitUp">
-      <HintPath>..\..\..\..\source\repos\FitUp\ApiInterface\bin\Debug\net8.0\APIFitUp.dll</HintPath>
+   
+    <Reference Include="ApiInterface">
+      <HintPath>..\..\..\..\source\repos\FitUp\ApiInterface\bin\Debug\net8.0\ApiInterface.dll</HintPath>
     </Reference>
     <Reference Include="Model">
       <HintPath>..\..\..\..\source\repos\FitUp\ApiInterface\bin\Debug\net8.0\Model.dll</HintPath>
