@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Model;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -20,7 +21,7 @@ namespace FitUpWPF.Pages
     /// </summary>
     public partial class ManagerPage : Page
     {
-        public ManagerPage()
+        public ManagerPage(Manager m)
         {
             InitializeComponent();
         }

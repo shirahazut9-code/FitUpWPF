@@ -11,6 +11,7 @@ namespace FitUpWPF.Pages
     public partial class RegisterPage : Page
     {
         private readonly ApiService service = new ApiService();
+        MemberShipTypesList m=new MemberShipTypesList();
 
         private static readonly Regex PhoneRegex =
             new Regex(@"^05\d{8}$", RegexOptions.Compiled);
@@ -21,9 +22,20 @@ namespace FitUpWPF.Pages
         private static readonly Regex PasswordRegex =
             new Regex(@"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$", RegexOptions.Compiled);
 
-        public RegisterPage()
+        public  RegisterPage()
         {
             InitializeComponent();
+            ShowTypes();
+
+
+
+        }
+        public async void ShowTypes()
+        {
+            MemberShipTypesList m = await service.GetMemberShipTypes();
+            //   List<string> typeNameList = (List<string>)m.Select(x => x.TypeName);
+            var typeNameList = m.Select(x => x.TypeName);
+            cmbMembershipType.ItemsSource = typeNameList;
         }
 
         private async void BtnRegister_Click(object sender, RoutedEventArgs e)
@@ -36,6 +48,9 @@ namespace FitUpWPF.Pages
             string email = txtEmail.Text.Trim();
             string password = txtPassword.Password.Trim();
             DateTime? birthDate = dpBirthDate.SelectedDate;
+
+
+           
             int membershipTypeId = cmbMembershipType.SelectedIndex + 1;
 
             if (string.IsNullOrWhiteSpace(firstName) ||
@@ -85,7 +100,7 @@ namespace FitUpWPF.Pages
                     return;
                 }
 
-                Person newPerson = new Person
+                Members newPerson = new Members
                 {
                     FirstName = firstName,
                     LastName = lastName,
@@ -93,7 +108,9 @@ namespace FitUpWPF.Pages
                     Email = email,
                     Pass = password,
                     BirthDate = birthDate.Value,
-                    Active = true
+                    Active = true,
+                    ExpirationDate = DateTime.Now.AddMonths(1),
+                    TypeName = m[cmbMembershipType.SelectedIndex]
                 };
 
                 int insertedPerson = await service.InsertPerson(newPerson);
@@ -121,7 +138,7 @@ namespace FitUpWPF.Pages
                 }
 
                 // מעבר לדף של המשתמש
-                NavigationService?.Navigate(new MamberPage());
+          //      NavigationService?.Navigate(new MamberPage());
             }
             catch (Exception ex)
             {

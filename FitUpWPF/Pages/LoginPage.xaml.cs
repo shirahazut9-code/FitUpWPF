@@ -1,6 +1,7 @@
 ﻿using ApiInterface;
 using Model;
 using System;
+using System.Security.Cryptography.X509Certificates;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
@@ -73,43 +74,51 @@ namespace FitUpWPF.Pages
             }
         }
 
-        private async System.Threading.Tasks.Task NavigateByRole(Person person)
+        private async System.Threading.Tasks.Task NavigateByRole(Person person)//  
         {
-            if (NavigationService == null || person == null)
+            if ( person == null)
             {
                 return;
             }
 
             // בדיקה אם הוא מנהל
             ManagerList managers = await service.GetManager();
-            if (managers != null)
-            {
-                foreach (Manager m in managers)
-                {
-                    if (m.Id == person.Id)
-                    {
-                        NavigationService.Navigate(new ManagerPage());
+
+            Manager m=managers.Find(x => person.Id == x.Id);
+            if (m != null)
+            {               
+                        NavigationService.Navigate(new ManagerPage(m));
                         return;
-                    }
-                }
+                    
+                
             }
 
             // בדיקה אם הוא מאמן
             TrainersList trainers = await service.GetTrainers();
             if (trainers != null)
             {
-                foreach (Trainers t in trainers)
-                {
-                    if (t.Id == person.Id)
+                Trainers t = trainers.Find(x => person.Id == x.Id);
+                    if (t!=null)
                     {
-                        NavigationService.Navigate(new TrainerPage());
+                        NavigationService.Navigate(new TrainerPage(t));
                         return;
                     }
+                
+            }
+
+            //בדיקה אם הוא מתאמן במכון 
+            MembersList member = await service.GetMembers();
+            if(member!=null)
+            {
+                Members ms = member.Find(X => person.Id == X.Id);
+                if (ms != null)
+                {
+                    NavigationService.Navigate(new MamberPage(ms));
+                    return;
                 }
             }
 
-            // אחרת - מתאמן / משתמש רגיל
-            NavigationService.Navigate(new MamberPage());
+            
         }
 
         private static Person? FindPerson(PersonList people, string email, string password)

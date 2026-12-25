@@ -241,9 +241,9 @@
                                       FontSize="13"
                                       VerticalContentAlignment="Center"
                                       SelectedIndex="0">
-                                <ComboBoxItem Content="מנוי בסיסי"/>
+                                <!--<ComboBoxItem Content="מנוי בסיסי"/>
                                 <ComboBoxItem Content="מנוי פרימיום"/>
-                                <ComboBoxItem Content="מנוי חופשי-חודשי"/>
+                                <ComboBoxItem Content="מנוי חופשי-חודשי"/>-->
                             </ComboBox>
                         </Border>
                     </StackPanel>
